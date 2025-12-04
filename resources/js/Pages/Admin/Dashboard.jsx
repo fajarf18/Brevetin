@@ -116,7 +116,8 @@ export default function Dashboard({ stats, recent_enrollments }) {
                         <button className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">View All</button>
                     </div>
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-gray-50">
+                        {/* Desktop Table View */}
+                        <table className="min-w-full divide-y divide-gray-50 hidden md:table">
                             <thead className="bg-gray-50/50">
                                 <tr>
                                     <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
@@ -153,10 +154,10 @@ export default function Dashboard({ stats, recent_enrollments }) {
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border ${enrollment.payment_status === 'paid'
-                                                        ? 'bg-green-50 text-green-700 border-green-100'
-                                                        : enrollment.payment_status === 'pending'
-                                                            ? 'bg-yellow-50 text-yellow-700 border-yellow-100'
-                                                            : 'bg-red-50 text-red-700 border-red-100'
+                                                    ? 'bg-green-50 text-green-700 border-green-100'
+                                                    : enrollment.payment_status === 'pending'
+                                                        ? 'bg-yellow-50 text-yellow-700 border-yellow-100'
+                                                        : 'bg-red-50 text-red-700 border-red-100'
                                                     }`}>
                                                     {enrollment.payment_status.charAt(0).toUpperCase() + enrollment.payment_status.slice(1)}
                                                 </span>
@@ -180,6 +181,63 @@ export default function Dashboard({ stats, recent_enrollments }) {
                                 )}
                             </tbody>
                         </table>
+
+                        {/* Mobile Card View */}
+                        <div className="md:hidden">
+                            {recent_enrollments.length > 0 ? (
+                                recent_enrollments.map((enrollment) => (
+                                    <div key={enrollment.id} className="p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
+                                        <div className="flex items-center justify-between mb-3">
+                                            <div className="flex items-center">
+                                                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-sky-600 flex items-center justify-center text-white font-bold text-sm mr-3 shadow-sm">
+                                                    {enrollment.user.name.charAt(0)}
+                                                </div>
+                                                <div>
+                                                    <div className="text-sm font-bold text-gray-900">{enrollment.user.name}</div>
+                                                    <div className="text-xs text-gray-500">{enrollment.user.email}</div>
+                                                </div>
+                                            </div>
+                                            <span className={`px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border ${enrollment.payment_status === 'paid'
+                                                ? 'bg-green-50 text-green-700 border-green-100'
+                                                : enrollment.payment_status === 'pending'
+                                                    ? 'bg-yellow-50 text-yellow-700 border-yellow-100'
+                                                    : 'bg-red-50 text-red-700 border-red-100'
+                                                }`}>
+                                                {enrollment.payment_status.charAt(0).toUpperCase() + enrollment.payment_status.slice(1)}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-center justify-between text-sm">
+                                            <div className="flex flex-col gap-1">
+                                                <span className="text-gray-500 text-xs">Package</span>
+                                                <span className="font-medium text-gray-900 bg-gray-100 px-2 py-0.5 rounded-md self-start text-xs">
+                                                    {enrollment.package.name}
+                                                </span>
+                                            </div>
+                                            <div className="flex flex-col gap-1 text-right">
+                                                <span className="text-gray-500 text-xs">Amount</span>
+                                                <span className="font-bold text-gray-900">
+                                                    {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(enrollment.amount)}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div className="mt-3 pt-3 border-t border-gray-50 flex justify-between items-center">
+                                            <span className="text-xs text-gray-400">
+                                                {new Date(enrollment.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))
+                            ) : (
+                                <div className="px-6 py-8 text-center text-sm text-gray-500">
+                                    <div className="flex flex-col items-center justify-center">
+                                        <div className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center mb-3">
+                                            <BookOpen className="w-6 h-6 text-gray-300" />
+                                        </div>
+                                        <p>No enrollments found yet.</p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </motion.div>
             </motion.div>

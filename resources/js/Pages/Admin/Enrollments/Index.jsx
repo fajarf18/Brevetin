@@ -92,7 +92,8 @@ export default function EnrollmentIndex({ enrollments, filters }) {
                 {/* Enrollments Table */}
                 <motion.div variants={itemVariants} className="bg-white shadow-xl shadow-blue-100/50 overflow-hidden rounded-3xl border border-blue-50/50">
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-gray-50">
+                        {/* Desktop Table View */}
+                        <table className="min-w-full divide-y divide-gray-50 hidden md:table">
                             <thead className="bg-gray-50/50">
                                 <tr>
                                     <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
@@ -178,6 +179,84 @@ export default function EnrollmentIndex({ enrollments, filters }) {
                                 )}
                             </tbody>
                         </table>
+
+                        {/* Mobile Card View */}
+                        <div className="md:hidden">
+                            {enrollments.data.length > 0 ? (
+                                enrollments.data.map((enrollment) => (
+                                    <div key={enrollment.id} className="p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
+                                        <div className="flex items-center justify-between mb-3">
+                                            <div>
+                                                <div className="text-sm font-bold text-gray-900">{enrollment.user.name}</div>
+                                                <div className="text-xs text-gray-500">{enrollment.user.email}</div>
+                                            </div>
+                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                                ${enrollment.status === 'active' ? 'bg-green-100 text-green-800' :
+                                                    enrollment.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                                        'bg-gray-100 text-gray-800'}`}>
+                                                {enrollment.status.charAt(0).toUpperCase() + enrollment.status.slice(1)}
+                                            </span>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-2 text-sm mb-3">
+                                            <div>
+                                                <span className="text-xs text-gray-500 block">Package</span>
+                                                <span className="text-gray-900 font-medium">{enrollment.package.name}</span>
+                                            </div>
+                                            <div className="text-right">
+                                                <span className="text-xs text-gray-500 block">Amount</span>
+                                                <span className="text-gray-900 font-bold">
+                                                    {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(enrollment.amount)}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-between text-sm pt-2 border-t border-gray-50">
+                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                                ${enrollment.payment_status === 'paid' ? 'bg-green-100 text-green-800' :
+                                                    enrollment.payment_status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                                        'bg-red-100 text-red-800'}`}>
+                                                {enrollment.payment_status.charAt(0).toUpperCase() + enrollment.payment_status.slice(1)}
+                                            </span>
+
+                                            <div className="flex items-center gap-3">
+                                                <span className="text-xs text-gray-400">
+                                                    {new Date(enrollment.created_at).toLocaleDateString('id-ID')}
+                                                </span>
+                                                {enrollment.status === 'pending' && (
+                                                    <div className="flex space-x-2">
+                                                        <button
+                                                            onClick={() => updateStatus(enrollment.id, 'active', 'paid')}
+                                                            className="text-green-600 hover:text-green-900"
+                                                        >
+                                                            <CheckCircle className="w-5 h-5" />
+                                                        </button>
+                                                        <button
+                                                            onClick={() => updateStatus(enrollment.id, 'cancelled', 'failed')}
+                                                            className="text-red-600 hover:text-red-900"
+                                                        >
+                                                            <XCircle className="w-5 h-5" />
+                                                        </button>
+                                                    </div>
+                                                )}
+                                                {enrollment.status === 'active' && (
+                                                    <button
+                                                        onClick={() => updateStatus(enrollment.id, 'completed', 'paid')}
+                                                        className="text-blue-600 hover:text-blue-900"
+                                                    >
+                                                        <CheckCircle className="w-5 h-5" />
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))
+                            ) : (
+                                <div className="px-6 py-8 text-center text-sm text-gray-500">
+                                    No enrollments found.
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </motion.div>
 

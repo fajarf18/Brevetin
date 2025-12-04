@@ -96,8 +96,8 @@ export default function AdminLayout({ children, title }) {
                             key={item.name}
                             href={item.href}
                             className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${isCurrent(item.href)
-                                    ? 'bg-gradient-to-r from-blue-50 to-sky-50 text-blue-700 shadow-sm border border-blue-100'
-                                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 hover:shadow-sm'
+                                ? 'bg-gradient-to-r from-blue-50 to-sky-50 text-blue-700 shadow-sm border border-blue-100'
+                                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 hover:shadow-sm'
                                 }`}
                         >
                             <item.icon className={`w-5 h-5 transition-colors ${isCurrent(item.href) ? 'text-blue-600' : 'text-gray-400 group-hover:text-blue-500'}`} />
@@ -134,21 +134,21 @@ export default function AdminLayout({ children, title }) {
                     <>
                         <motion.div
                             initial={{ opacity: 0 }}
-                            animate={{ opacity: 0.5 }}
+                            animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={() => setIsSidebarOpen(false)}
-                            className="fixed inset-0 bg-black z-40 md:hidden"
+                            className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 md:hidden"
                         />
                         <motion.aside
                             initial={{ x: '-100%' }}
                             animate={{ x: 0 }}
                             exit={{ x: '-100%' }}
                             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                            className="fixed inset-y-0 left-0 w-72 bg-white border-r border-gray-200 z-50 md:hidden flex flex-col"
+                            className="fixed inset-y-0 left-0 w-72 bg-white border-r border-gray-200 z-50 md:hidden flex flex-col shadow-2xl"
                         >
                             <div className="flex items-center justify-between h-20 border-b border-gray-100 px-6">
                                 <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-sky-600 bg-clip-text text-transparent">BrevetIn Admin</span>
-                                <button onClick={() => setIsSidebarOpen(false)} className="text-gray-500 hover:text-gray-700">
+                                <button onClick={() => setIsSidebarOpen(false)} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-gray-700 transition-colors">
                                     <X className="w-6 h-6" />
                                 </button>
                             </div>
@@ -159,8 +159,8 @@ export default function AdminLayout({ children, title }) {
                                         href={item.href}
                                         onClick={() => setIsSidebarOpen(false)}
                                         className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${isCurrent(item.href)
-                                                ? 'bg-blue-50 text-blue-700 shadow-sm border border-blue-100'
-                                                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                                            ? 'bg-gradient-to-r from-blue-50 to-sky-50 text-blue-700 shadow-sm border border-blue-100'
+                                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                                             }`}
                                     >
                                         <item.icon className={`w-5 h-5 ${isCurrent(item.href) ? 'text-blue-600' : 'text-gray-400'}`} />
@@ -168,7 +168,16 @@ export default function AdminLayout({ children, title }) {
                                     </Link>
                                 ))}
                             </div>
-                            <div className="p-4 border-t border-gray-100">
+                            <div className="p-4 border-t border-gray-100 bg-white">
+                                <div className="flex items-center gap-3 px-3 py-3 bg-blue-50/50 rounded-xl border border-blue-100/50 mb-3">
+                                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-sky-600 flex items-center justify-center text-white font-bold shadow-sm">
+                                        {auth.user.name.charAt(0)}
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                        <p className="text-sm font-semibold text-gray-900 truncate">{auth.user.name}</p>
+                                        <p className="text-xs text-gray-500 truncate">{auth.user.email}</p>
+                                    </div>
+                                </div>
                                 <Link
                                     href="/logout"
                                     method="post"
@@ -191,7 +200,7 @@ export default function AdminLayout({ children, title }) {
                     <button onClick={() => setIsSidebarOpen(true)} className="text-gray-500 hover:text-gray-700">
                         <Menu className="w-6 h-6" />
                     </button>
-                    <span className="font-semibold text-gray-900">{title}</span>
+                    <span className="font-semibold text-gray-900 truncate max-w-[200px]">{title}</span>
                     <div className="w-6" /> {/* Spacer */}
                 </header>
 
@@ -200,7 +209,7 @@ export default function AdminLayout({ children, title }) {
                     <div className="max-w-7xl mx-auto">
                         <div className="md:flex md:items-center md:justify-between mb-8">
                             <div className="min-w-0 flex-1">
-                                <h2 className="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">
+                                <h2 className="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:tracking-tight">
                                     {title}
                                 </h2>
                             </div>

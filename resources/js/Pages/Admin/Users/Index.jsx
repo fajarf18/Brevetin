@@ -89,7 +89,8 @@ export default function UserIndex({ users, filters }) {
                 {/* Users Table */}
                 <motion.div variants={itemVariants} className="bg-white shadow-xl shadow-blue-100/50 overflow-hidden rounded-3xl border border-blue-50/50">
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-gray-50">
+                        {/* Desktop Table View */}
+                        <table className="min-w-full divide-y divide-gray-50 hidden md:table">
                             <thead className="bg-gray-50/50">
                                 <tr>
                                     <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Name</th>
@@ -135,8 +136,8 @@ export default function UserIndex({ users, filters }) {
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 {user.enrollments && user.enrollments.length > 0 ? (
                                                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${user.enrollments[0].payment_status === 'paid' ? 'bg-green-100 text-green-800' :
-                                                            user.enrollments[0].payment_status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                                                                'bg-red-100 text-red-800'
+                                                        user.enrollments[0].payment_status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                                            'bg-red-100 text-red-800'
                                                         }`}>
                                                         {user.enrollments[0].payment_status.charAt(0).toUpperCase() + user.enrollments[0].payment_status.slice(1)}
                                                     </span>
@@ -174,6 +175,82 @@ export default function UserIndex({ users, filters }) {
                                 )}
                             </tbody>
                         </table>
+
+                        {/* Mobile Card View */}
+                        <div className="md:hidden">
+                            {users.data.length > 0 ? (
+                                users.data.map((user) => (
+                                    <div key={user.id} className="p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
+                                        <div className="flex items-center justify-between mb-3">
+                                            <div className="flex items-center">
+                                                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-sky-600 flex items-center justify-center text-white font-bold shadow-sm">
+                                                    {user.name.charAt(0)}
+                                                </div>
+                                                <div className="ml-3">
+                                                    <div className="text-sm font-bold text-gray-900">{user.name}</div>
+                                                    <div className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full inline-block mt-0.5">{user.role}</div>
+                                                </div>
+                                            </div>
+                                            <div className="flex space-x-1">
+                                                <Link
+                                                    href={`/admin/users/${user.id}/edit`}
+                                                    className="text-blue-600 hover:text-blue-900 p-2 hover:bg-blue-50 rounded-lg transition-colors"
+                                                >
+                                                    <Edit className="w-4 h-4" />
+                                                </Link>
+                                                <button
+                                                    onClick={() => handleDelete(user.id)}
+                                                    className="text-red-400 hover:text-red-600 transition-colors p-2 hover:bg-red-50 rounded-lg"
+                                                >
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-2 text-sm mb-3">
+                                            <div>
+                                                <span className="text-xs text-gray-500 block">Email</span>
+                                                <span className="text-gray-900 truncate block">{user.email}</span>
+                                            </div>
+                                            <div>
+                                                <span className="text-xs text-gray-500 block">Phone</span>
+                                                <span className="text-gray-900 block">{user.phone || '-'}</span>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-between text-sm pt-2 border-t border-gray-50">
+                                            <div className="flex items-center gap-2">
+                                                {user.email_verified_at ? (
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                        <CheckCircle className="w-3 h-3 mr-1" /> Verified
+                                                    </span>
+                                                ) : (
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                                        <XCircle className="w-3 h-3 mr-1" /> Unverified
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div>
+                                                {user.enrollments && user.enrollments.length > 0 ? (
+                                                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${user.enrollments[0].payment_status === 'paid' ? 'bg-green-100 text-green-800' :
+                                                        user.enrollments[0].payment_status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                                            'bg-red-100 text-red-800'
+                                                        }`}>
+                                                        {user.enrollments[0].payment_status.charAt(0).toUpperCase() + user.enrollments[0].payment_status.slice(1)}
+                                                    </span>
+                                                ) : (
+                                                    <span className="text-xs text-gray-400 italic">No Enrollment</span>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))
+                            ) : (
+                                <div className="px-6 py-8 text-center text-sm text-gray-500">
+                                    No users found.
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </motion.div>
 
