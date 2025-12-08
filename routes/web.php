@@ -11,6 +11,11 @@ Route::get('/', function () {
     return Inertia::render('Welcome');
 });
 
+// Chatbot Route
+use App\Http\Controllers\ChatController;
+Route::post('/chat', [ChatController::class, 'chat']);
+
+
 // Authentication Routes (only for guests)
 Route::middleware(['guest'])->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

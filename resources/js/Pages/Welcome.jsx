@@ -8,6 +8,8 @@ import AboutBrevet from '@/Components/AboutBrevet';
 import Syllabus from '@/Components/Syllabus';
 import Footer from '@/Components/Footer';
 
+import Chatbot from '@/Components/Chatbot';
+
 export default function Welcome() {
     return (
         <GuestLayout title="Kelas Brevet - Platform Belajar Brevet Pajak Online">
@@ -18,6 +20,7 @@ export default function Welcome() {
             <Features />
             <Pricing />
             <Footer />
+            <Chatbot />
         </GuestLayout>
     );
 }
